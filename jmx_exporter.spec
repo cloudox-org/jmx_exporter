@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name: jmx_exporter
-Version: 1.5.0
+Version: 1.6.0
 Release: 1%{?dist}
 BuildArch: noarch
 Summary: Prometheus exporter for mBeans scrape and expose.
@@ -52,5 +52,7 @@ exit 0
 %dir %attr(755, prometheus, prometheus)%{_sharedstatedir}/prometheus
 
 %changelog
+* Thu Aug 06 2026 Ivan Garcia <igarcia@cloudox.org> - 1.6.0
+- Initial packaging for the 1.6.0 branch
 * Fri Apr 10 2026 Ivan Garcia <igarcia@cloudox.org> - 1.5.0
 - Initial packaging for the 1.5.0 branch
