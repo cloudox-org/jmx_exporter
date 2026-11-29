@@ -1,10 +1,10 @@
 %global debug_package %{nil}
 
 Name: jmx_exporter
-Version: 1.6.0
+Version: 1.7.0
 Release: 1%{?dist}
 BuildArch: noarch
-Summary: Prometheus exporter for mBeans scrape and expose.
+Summary: Prometheus exporter for JMX MBean metrics
 License: ASL 2.0
 URL:     https://github.com/prometheus/%{name}
 
@@ -16,7 +16,8 @@ Requires: java
 Requires: systemd
 
 %description
-A Collector that can configurable scrape and expose mBeans of a JMX target. It meant to be run as a Java Agent, exposing an HTTP server and scraping the local JVM.
+A collector that can configurably scrape and expose MBeans of a JMX target. It is
+meant to be run as a Java agent, exposing an HTTP server and scraping the local JVM.
 
 %prep
 
@@ -49,10 +50,29 @@ exit 0
 %{_datarootdir}/prometheus/%{name}/%{name}.jar
 %{_unitdir}/%{name}.service
 %config(noreplace) %{_sysconfdir}/default/%{name}
-%dir %attr(755, prometheus, prometheus)%{_sharedstatedir}/prometheus
+%dir %attr(755, prometheus, prometheus) %{_sharedstatedir}/prometheus
 
 %changelog
-* Thu Aug 06 2026 Ivan Garcia <igarcia@cloudox.org> - 1.6.0
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 1.7.0-1
+- Update to 1.7.0
+- Publish RPMs as GitHub release assets instead of copying them over SSH
+- [FEATURE] SSL PEM support: the HTTP server can use PEM-encoded certificate and
+  private key files (httpServer.ssl.pem.*) instead of a Java keystore
+- [FEATURE] Configurable Java agent logging backend (native or jul), selected with
+  -Djmx.prometheus.exporter.logging.backend or JMX_PROMETHEUS_EXPORTER_LOGGING_BACKEND
+- [FEATURE] Performance optimizations for collector scraping, rule matching/caching,
+  configuration loading and credential caching
+- [BUGFIX] JVM no longer hangs on exit when httpServer.ssl is configured
+- [BUGFIX] Fix credential caching; invalid credentials are never cached
+- [BUGFIX] Fix configuration precedence
+- [BUGFIX] Fix security edge cases in the HTTP server
+- [BUGFIX] Fix NullPointerException when an MBean reports an attribute missing from MBeanInfo
+- [BUGFIX] Fix jar shading for the Java agent and isolator Java agent
+- [BUGFIX] Isolator class loader no longer fails on JDK 8 when a package is already defined
+- [BUGFIX] Revert Caffeine to a version that keeps Java 8 compatibility
+- [CHANGE] Remove the Bouncy Castle library dependency
+- [CHANGE] Multiple dependency updates
+* Thu Aug 06 2026 Ivan Garcia <igarcia@cloudox.org> - 1.6.0-1
 - Initial packaging for the 1.6.0 branch
-* Fri Apr 10 2026 Ivan Garcia <igarcia@cloudox.org> - 1.5.0
+* Fri Apr 10 2026 Ivan Garcia <igarcia@cloudox.org> - 1.5.0-1
 - Initial packaging for the 1.5.0 branch
